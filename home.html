@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 1st Anniversary, Kita</title>
+  <!-- Bootstrap & Font -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-pink: #f8d7da;
+      --soft-pink: #fce4ec;
+      --lavender: #e1bee7;
+      --mint: #d4edda;
+      --cream: #fff3cd;
+      --soft-blue: #d1ecf1;
+      --gradient-1: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      --gradient-2: linear-gradient(135deg, #fce4ec 0%, #e1bee7 100%);
+      --gradient-3: linear-gradient(135deg, #d4edda 0%, #d1ecf1 100%);
+      --gradient-4: linear-gradient(135deg, #fff3cd 0%, #fce4ec 100%);
+      --gradient-5: linear-gradient(135deg, #d1ecf1 0%, #e1bee7 100%);
+      --gradient-6: linear-gradient(135deg, #ffecd2 0%, #d4edda 100%);
+      --text-dark: #444;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-dark);
+      overflow: hidden;
+      height: 100vh;
+      margin: 0;
+    }
+
+    /* Slide pages */
+    .page {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateX(50px);
+      transition: all 0.7s ease;
+      padding: 2rem;
+    }
+
+    .page.active {
+      opacity: 1;
+      transform: translateX(0);
+      z-index: 10;
+    }
+
+    .page.prev {
+      opacity: 0;
+      transform: translateX(-50px);
+      z-index: 1;
+    }
+
+    #page1 { background: var(--gradient-1); }
+    #page2 { background: var(--gradient-2); }
+    #page3 { background: var(--gradient-3); }
+    #page4 { background: var(--gradient-4); }
+    #page5 { background: var(--gradient-5); }
+    #page6 { background: var(--gradient-6); }
+
+    /* Content box */
+    .page-content {
+      max-width: 750px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      border: 1px solid rgba(255,255,255,0.2);
+      animation: fadeInContent 0.8s ease;
+    }
+
+    @keyframes fadeInContent {
+      from { opacity: 0; transform: scale(0.9); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .main-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: #d63384;
+      margin-bottom: 1.5rem;
+    }
+
+    .page-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: #d63384;
+      margin-bottom: 1.5rem;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+    }
+
+    /* Navigation button */
+    .nav-button {
+      background: linear-gradient(135deg, #ff69b4, #d63384);
+      border: none;
+      border-radius: 40px;
+      padding: 12px 32px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: white;
+      margin: 0 8px;
+      transition: 0.3s;
+      box-shadow: 0 6px 20px rgba(214, 51, 132, 0.3);
+    }
+
+    .nav-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(214, 51, 132, 0.4);
+    }
+
+    /* Link button cantik */
+    .link-button {
+      display: inline-block;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border: none;
+      border-radius: 40px;
+      padding: 10px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: white;
+      margin-top: 1rem;
+      transition: 0.3s;
+      box-shadow: 0 6px 18px rgba(102, 126, 234, 0.3);
+      text-decoration: none;
+    }
+
+    .link-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 26px rgba(118, 75, 162, 0.4);
+    }
+
+    /* Progress dots */
+    .progress-indicator {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      z-index: 1000;
+    }
+
+    .progress-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.6);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .progress-dot.active {
+      background: #d63384;
+      transform: scale(1.3);
+    }
+
+    .navigation-area {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .page-content { padding: 2rem 1.5rem; margin: 1rem; }
+      .main-title   { font-size: 2.5rem; }
+      .page-title   { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Progress Indicator -->
+  <div class="progress-indicator">
+    <div class="progress-dot active" onclick="goToPage(1)"></div>
+    <div class="progress-dot" onclick="goToPage(2)"></div>
+    <div class="progress-dot" onclick="goToPage(3)"></div>
+    <div class="progress-dot" onclick="goToPage(4)"></div>
+    <div class="progress-dot" onclick="goToPage(5)"></div>
+    <!-- <div class="progress-dot" onclick="goToPage(6)"></div> -->
+  </div>
+
+  <!-- Page 1 -->
+  <div class="page active" id="page1">
+    <div class="page-content">
+      <h1 class="main-title">Hi, helo? WELCOME BABY</h1>
+      <p class="subtitle"><i class="fas fa-heart text-danger"></i> Selamat Datang cintaku <i class="fas fa-heart text-danger"></i></p>
+      <p class="lead mb-4">today we celebrate 365 days of being together. let us look back on the wonderful memories we have shared....</p>
+      <div class="navigation-area">
+        <button class="nav-button" onclick="nextPage()"><i class="fas fa-arrow-right me-2"></i>Letsgooo</button>
+      </div>
+      <!-- <a href="https://telegra.ph/heloooo-09-13" class="link-button"><i class="fas fa-link me-2"></i>Lihat Detail</a> -->
+    </div>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page" id="page2">
+    <div class="page-content">
+      <h2 class="page-title">Our first met</h2>
+      <p class="lead mb-4">huruf - gregoria atau zoey - gregoria?</p>
+      <div class="navigation-area">
+        <button class="nav-button" onclick="prevPage()"><i class="fas fa-arrow-left me-2"></i>Kembali</button>
+        <button class="nav-button" onclick="nextPage()"><i class="fas fa-arrow-right me-2"></i>Lanjut</button>
+      </div>
+      <a href="https://telegra.ph/heloooo-09-13" class="link-button"><i class="fas fa-link me-2"></i>OPEN</a>
+    </div>
+  </div>
+
+  <!-- Page 3 -->
+  <div class="page" id="page3">
+    <div class="page-content">
+      <h2 class="page-title">9 - 2 2025</h2>
+      <p class="lead mb-4">our hardest journey</p>
+      <div class="navigation-area">
+        <button class="nav-button" onclick="prevPage()"><i class="fas fa-arrow-left me-2"></i>Kembali</button>
+        <button class="nav-button" onclick="nextPage()"><i class="fas fa-arrow-right me-2"></i>Lanjut</button>
+      </div>
+      <a href="https://telegra.ph/our-journey-09-13" class="link-button"><i class="fas fa-link me-2"></i>OPEN</a>
+    </div>
+  </div>
+
+  <!-- Page 4 -->
+  <div class="page" id="page4">
+    <div class="page-content">
+      <h2 class="page-title">365 days!</h2>
+      <p class="lead mb-4">365 and still counting</p>
+      <div class="navigation-area">
+        <button class="nav-button" onclick="prevPage()"><i class="fas fa-arrow-left me-2"></i>Kembali</button>
+        <button class="nav-button" onclick="nextPage()"><i class="fas fa-arrow-right me-2"></i>Lanjut</button>
+      </div>
+      <a href="https://telegra.ph/365-and-still-counting-09-14" class="link-button"><i class="fas fa-link me-2"></i>OPEN</a>
+    </div>
+  </div>
+
+  <!-- Page 5
+  <div class="page" id="page5">
+    <div class="page-content">
+      <h2 class="page-title">love letter</h2>
+      <p class="lead mb-4">from me, to you and us</p>
+      <div class="navigation-area">
+        <button class="nav-button" onclick="prevPage()"><i class="fas fa-arrow-left me-2"></i>Kembali</button>
+        <button class="nav-button" onclick="nextPage()"><i class="fas fa-arrow-right me-2"></i>Lanjut</button>
+      </div>
+      <a href="https://telegra.ph/from-me-to-you-and-us-09-16" class="link-button"><i class="fas fa-link me-2"></i>Lihat Detail</a>
+    </div>
+  </div> -->
+
+  <!-- Page 6 -->
+  <div class="page" id="page5">
+    <div class="page-content">
+      <h2 class="page-title">letter</h2>
+      <p class="lead mb-4">from me, to you and us</p>
+      <div class="navigation-area">
+        <button class="nav-button" onclick="prevPage()"><i class="fas fa-arrow-left me-2"></i>Kembali</button>
+        <button class="nav-button" onclick="celebrateFinish()"><i class="fas fa-heart me-2"></i>Selesai</button>
+      </div>
+      <a href="https://telegra.ph/from-me-to-you-and-us-09-16" class="link-button"><i class="fas fa-link me-2"></i>Lihat Detail</a>
+    </div>
+  </div>
+
+  <script>
+    let currentPage = 1;
+    const totalPages = 5;
+
+    function nextPage() {
+      if (currentPage < totalPages) goToPage(currentPage + 1);
+    }
+
+    function prevPage() {
+      if (currentPage > 1) goToPage(currentPage - 1);
+    }
+
+    function goToPage(pageNum) {
+      if (pageNum < 1 || pageNum > totalPages) return;
+
+      const prevPage = document.getElementById(`page${currentPage}`);
+      const newPage = document.getElementById(`page${pageNum}`);
+
+      // update progress dots
+      document.querySelectorAll(".progress-dot").forEach((dot, index) => {
+        dot.classList.toggle("active", index + 1 === pageNum);
+      });
+
+      // animate transition
+      prevPage.classList.remove("active");
+      prevPage.classList.add("prev");
+
+      setTimeout(() => {
+        prevPage.classList.remove("prev");
+        newPage.classList.add("active");
+      }, 300);
+
+      currentPage = pageNum;
+    }
+
+    function celebrateFinish() {
+      alert(" Happy Anniversary My Dearest, Kalana! 💖");
+      if (confirm("Mau mulai dari awal lagi?")) goToPage(1);
+    }
+  </script>
+</body>
+</html>
